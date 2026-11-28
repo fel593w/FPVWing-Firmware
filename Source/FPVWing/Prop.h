@@ -2,7 +2,7 @@
 #define Prop_H
 
 // include the Servo library
-#include <Servo.h>
+#include <ESP32Servo.h>
 #include "Functions.h"
 
 namespace Rc{

@@ -11,28 +11,21 @@
 
 Rc::ControlSurface PitchSurface;
 Rc::ControlSurface YawSurface;
-Rc::ControlSurface LeftRollSurface;
-Rc::ControlSurface RightRollSurface;
-Rc::ControlSurface LeftFlapSurface;
-Rc::ControlSurface RightFlapSurface;
+Rc::ControlSurface LeftSurface;
+Rc::ControlSurface RightSurface;
 Rc::Prop MainProp;
 Rc::RadioRecever Radio;
 
-Rc::MapLink RollLink;
-Rc::Link LeftRollLink = { LeftRollSurface, -1, 1 };
-Rc::Link RightRollLink = { RightRollSurface, 1, -1 };
-
-Rc::MapLink FlapLink;
-Rc::Link LeftFlapLink = { LeftFlapSurface, -1, 1 };
-Rc::Link RightFlapLink = { RightFlapSurface, 1, -1 };
+// NEEDS A NEW 2 AXIS MAPER
+//Rc::MapLink RollLink;
+//Rc::Link LeftRollLink = { LeftRollSurface, -1, 1 };
+//Rc::Link RightRollLink = { RightRollSurface, 1, -1 };
 
 Rc::ThrottleControl Throttle;
 
 float pitchInput() { return Radio.getChannelNtP(2); }
 float rollInput() { return Radio.getChannelNtP(1); }
 float yawInput() { return Radio.getChannelNtP(4); }
-float flapInput() { return Radio.getChannelNtP(6); }
-
 float throttleInput() { return Radio.getChannelP(3); }
 
 bool armedInput() { return Radio.getChannelActive(5); }
@@ -50,25 +43,18 @@ void setup() {
   // ## RADIO ##
   Radio.setup(20,21);
 
-  // ## ELVERONS ##
-  LeftRollSurface.setup(3, 45, 155, false);
-  RightRollSurface.setup(4, 0, 105, true);
-  RollLink.setup(-1, 1);
-  RollLink.Link(0, LeftRollLink);
-  RollLink.Link(1, RightRollLink);
-
-  // ## FLAPS ##
-  LeftFlapSurface.setup(7, -45, 45, false);
-  RightFlapSurface.setup(8, -45, 45, false);
-  FlapLink.setup(-1, 1);
-  FlapLink.Link(0, LeftFlapLink);
-  FlapLink.Link(1, RightFlapLink);
+  // ## CONTROL SURFACES ##
+  LeftSurface.setup(3, 45, 155, false);
+  RightSurface.setup(4, 0, 105, true);
+  //RollLink.setup(-1, 1);
+  //RollLink.Link(0, LeftRollLink);
+  //RollLink.Link(1, RightRollLink);
   
   // ## TAIL ##
-  PitchSurface.setup(2, 0, 180, true);
+  // OPTINAL LATER
+  //PitchSurface.setup(2, 0, 180, true);
   YawSurface.setup(6, 0, 90, true);
 
-  
   // ## PROPS ##
   MainProp.setup(5, 1000);
   Throttle.setup(3000, 0.85, 0.01);
@@ -85,9 +71,8 @@ void loop() {
   CheckArming();
  
   // ## CONTROL SURFASES ##
-  RollLink.Write(rollInput());
-  FlapLink.Write(flapInput());
-  PitchSurface.Write(pitchInput());
+  //RollLink.Write(rollInput());
+  //PitchSurface.Write(pitchInput());
   YawSurface.Write(yawInput());
 
   // ## PROP ##

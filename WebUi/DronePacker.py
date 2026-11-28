@@ -5,7 +5,7 @@ from pathlib import Path
 
 # Set File Directory
 working_directory = Path(os.path.dirname(os.path.realpath(__file__)))
-out_path = working_directory.parent.absolute() / 'Source' / 'WebAssets.h'
+out_path = working_directory.parent.absolute() / 'Source' / 'FPVWing' / 'WebAssets.h'
 
 # What Files To Pack
 WebSiteName = "WEBCONF"
