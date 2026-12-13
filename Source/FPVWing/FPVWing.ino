@@ -8,18 +8,20 @@
 #include "Prop.h"
 #include "ThrottleControl.h"
 #include "MapLink.h"
+#include "Link.h"
+#include "MultiAxisLink.h"
 
-Rc::ControlSurface PitchSurface;
-Rc::ControlSurface YawSurface;
+//Rc::ControlSurface YawSurface;
+//Rc::ControlSurface PitchSurface;
 Rc::ControlSurface LeftSurface;
 Rc::ControlSurface RightSurface;
 Rc::Prop MainProp;
 Rc::RadioRecever Radio;
 
 // NEEDS A NEW 2 AXIS MAPER
-//Rc::MapLink RollLink;
-//Rc::Link LeftRollLink = { LeftRollSurface, -1, 1 };
-//Rc::Link RightRollLink = { RightRollSurface, 1, -1 };
+Rc::MultiAxisLink PitchRollLink;
+FWW::Link LeftElveronLink = { LeftSurface, -1, 1 };
+FWW::Link RightElveronLink = { RightSurface, 1, -1 };
 
 Rc::ThrottleControl Throttle;
 
@@ -46,14 +48,15 @@ void setup() {
   // ## CONTROL SURFACES ##
   LeftSurface.setup(3, 45, 155, false);
   RightSurface.setup(4, 0, 105, true);
-  //RollLink.setup(-1, 1);
-  //RollLink.Link(0, LeftRollLink);
-  //RollLink.Link(1, RightRollLink);
+  
+  PitchRollLink.setup(-1, 1);
+  PitchRollLink.Link(LeftElveronLink, 0, -1, 1);
+  PitchRollLink.Link(RightElveronLink, 0, 1, 1);
   
   // ## TAIL ##
   // OPTINAL LATER
   //PitchSurface.setup(2, 0, 180, true);
-  YawSurface.setup(6, 0, 90, true);
+  //YawSurface.setup(6, 0, 90, true);
 
   // ## PROPS ##
   MainProp.setup(5, 1000);
@@ -71,9 +74,9 @@ void loop() {
   CheckArming();
  
   // ## CONTROL SURFASES ##
-  //RollLink.Write(rollInput());
+  PitchRollLink.Write(rollInput(), pitchInput());
   //PitchSurface.Write(pitchInput());
-  YawSurface.Write(yawInput());
+  //YawSurface.Write(yawInput());
 
   // ## PROP ##
   Throttle.SetTargetThrottle(throttleInput());
