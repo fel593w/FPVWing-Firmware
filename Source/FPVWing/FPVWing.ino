@@ -10,6 +10,7 @@
 #include "MapLink.h"
 #include "Link.h"
 #include "MultiAxisLink.h"
+#include "DefaultValues.h"
 
 //Rc::ControlSurface YawSurface;
 //Rc::ControlSurface PitchSurface;
@@ -20,17 +21,19 @@ Rc::RadioRecever Radio;
 
 // NEEDS A NEW 2 AXIS MAPER
 Rc::MultiAxisLink PitchRollLink;
-FWW::Link LeftElveronLink = { LeftSurface, -1, 1 };
-FWW::Link RightElveronLink = { RightSurface, 1, -1 };
+FWW::Link LeftElveronLink   = { LeftSurface, -1, 1 };
+FWW::Link RightElveronLink  = { RightSurface, -1, 1 };
 
 Rc::ThrottleControl Throttle;
 
-float pitchInput() { return Radio.getChannelNtP(2); }
-float rollInput() { return Radio.getChannelNtP(1); }
-float yawInput() { return Radio.getChannelNtP(4); }
-float throttleInput() { return Radio.getChannelP(3); }
 
-bool armedInput() { return Radio.getChannelActive(5); }
+// INPUTS
+float pitchInput()    { return Radio.getChannelNtP(RECEVER_PITCH_CHANNEL); }
+float rollInput()     { return Radio.getChannelNtP(RECEVER_ROLL_CHANNEL); }
+float yawInput()      { return Radio.getChannelNtP(RECEVER_PITCH_CHANNEL); }
+float throttleInput() { return Radio.getChannelP(RECEVER_THROTTLE_CHANNEL); }
+
+bool armedInput()     { return Radio.getChannelActive(RECEVER_ARM_CHANNEL); }
 
 bool ArmThrottleCheck = false;
 bool isArmed = false;
@@ -46,12 +49,12 @@ void setup() {
   Radio.setup(20,21);
 
   // ## CONTROL SURFACES ##
-  LeftSurface.setup(3, 45, 155, false);
-  RightSurface.setup(4, 0, 105, true);
+  LeftSurface.setup(LEFT_ELVERON_PIN, 45, 155, false);
+  RightSurface.setup(RIGHT_ELVERON_PIN, 0, 105, true);
   
   PitchRollLink.setup(-1, 1);
   PitchRollLink.Link(LeftElveronLink, 0, -1, 1);
-  PitchRollLink.Link(RightElveronLink, 0, 1, 1);
+  PitchRollLink.Link(RightElveronLink, 1, 1, 1);
   
   // ## TAIL ##
   // OPTINAL LATER
@@ -59,7 +62,7 @@ void setup() {
   //YawSurface.setup(6, 0, 90, true);
 
   // ## PROPS ##
-  MainProp.setup(5, 1000);
+  MainProp.setup(ESC0_CONTROL_PIN, 1000);
   Throttle.setup(3000, 0.85, 0.01);
 
   // delay for components to setup (default: 3seconds)
