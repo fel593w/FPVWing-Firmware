@@ -92,10 +92,10 @@ void loop() {
 
 void CheckArming(){
   // Check for conection
-  //if (!Radio.isActive()){
-  //  Disarm();
-  //  return;
-  //}
+  if (!Radio.isActive()){
+    Disarm();
+    return;
+  }
   // Check if it should arm it or disarm it
   if(armedInput()){
     // Target is to arm
