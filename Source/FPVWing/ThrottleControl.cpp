@@ -8,7 +8,7 @@ using namespace std;
 // include the Functions libary
 #include "Functions.h"
 
-void ThrottleControl::setup(int TOT, float TOST, float TMSS){
+ThrottleControl::ThrottleControl(int TOT, float TOST, float TMSS){
   ThrottleOverdriveTime = ((float)TOT)/10.0;
   ThrottleOverdriveStartThrottle = TOST;
   ThrottleMaxStepSize = TMSS;

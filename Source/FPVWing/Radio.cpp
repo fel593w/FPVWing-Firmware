@@ -14,14 +14,14 @@ void RadioRecever::setup(int rx, int tx){
     txPin = tx;
     
     // Starts up serial comunication to the radio
-    Serial1.begin(420000, SERIAL_8N1);
+    Serial0.begin(420000, SERIAL_8N1, rxPin, txPin);
   
-    if (!Serial1) {
+    if (!Serial0) {
       Serial.println("Faild to start comunication with the radio");
     }
 
     // Starting the interface with the radio
-    crsf.begin(Serial1);
+    crsf.begin(Serial0);
     Serial.println("Starting to search for singal from the radio");
 }
 

@@ -8,7 +8,7 @@ using namespace std;
 // include the Functions libary
 #include "Functions.h"
 
-void Prop::setup(int pin, int MaxSpeed){
+void Prop::Setup(int pin, int MaxSpeed){
   Serial.print("Setting up prop");
 
   Serial.print("\t Max:");

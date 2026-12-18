@@ -15,7 +15,7 @@ namespace Rc{
       bool reverse;
 
     public: 
-      void setup(int pin, int MinRange, int MaxRange, bool Reverse);
+      void Setup(int pin, int MinRange, int MaxRange, bool Reverse);
       void WriteRaw(int angle);
       void Write(float Setting);
     };

@@ -1,6 +1,7 @@
 // my_class.cpp
 #include "MultiAxisLink.h" // header in local directory
 #include <iostream> // header in standard library
+#include <Arduino.h> // header in standard library
 
 using namespace Rc;
 using namespace std;
@@ -10,16 +11,24 @@ using namespace std;
 #include "Link.h"
 
 void MultiAxisLink::setup(float minValue, float maxValue){
+  Serial.print("Setting up Multi Axis Link");
+  
+  Serial.print("\t Min:");
+  Serial.print(minValue);
+  Serial.print("\t Max:");
+  Serial.print(maxValue);
+
   MaxValue = maxValue;
   MinValue = minValue;
 }
 
 void MultiAxisLink::Write(float SettingX, float SettingY){
-  for (int i = 0; i < sizeof(_Links); i++) {
-    if (!_Links[i])
+  for (int i = 0; i < MAX_LINK_AMOUNT; i++) {
+    if (!(_Links[i]))
       continue;
-    float outputValue = FWW::mapf((SettingX * CopelingsX[i]) + (SettingY * CopelingsY[i]), MinValue, MaxValue, 
-    _Links[i]->MinimumMap, _Links[i]->MaximumMap);
+    float outputValue = FWW::mapf((SettingX * CopelingsX[i]) + (SettingY * CopelingsY[i]), 
+      MinValue, MaxValue, 
+      _Links[i]->MinimumMap, _Links[i]->MaximumMap);
         
     _Links[i]->WriteFunction.Write(outputValue);
   }

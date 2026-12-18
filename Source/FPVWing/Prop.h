@@ -13,7 +13,7 @@ namespace Rc{
       int maxSpeed;
 
     public: 
-      void setup(int pin, int MaxSpeed);
+      void Setup(int pin, int MaxSpeed);
       void Write(float Setting);
     };
 }

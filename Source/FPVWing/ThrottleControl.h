@@ -14,7 +14,7 @@ namespace Rc{
         float ThrottleMaxStepSize;
       
     public:
-      void setup(int TOT, float TOST, float TMSS);
+      ThrottleControl(int TOT, float TOST, float TMSS);
       void SetTargetThrottle(float setting);
       float GetThrottle();
       void update();

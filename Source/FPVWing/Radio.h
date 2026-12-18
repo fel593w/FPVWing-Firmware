@@ -15,7 +15,6 @@ namespace Rc{
 
     public:
         RadioRecever() : crsf() {}
-    
         void setup(int rx, int tx);
         void update();
         bool isActive();

@@ -8,7 +8,7 @@ using namespace std;
 // include the Functions libary
 #include "Functions.h"
 
-void ControlSurface::setup(int pin, int MinRange, int MaxRange, bool Reverse){
+void ControlSurface::Setup(int pin, int MinRange, int MaxRange, bool Reverse){
     Serial.print("Setting up control surface");
 
     Serial.print("\t Max:");
